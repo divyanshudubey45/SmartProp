@@ -1,0 +1,16 @@
+{
+  "name": "smartprop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.8",
+    "mongodb": "^6.13.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Visits - SmartProp</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="dashboard-page">
+
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <span>Smart</span>Prop
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">🏠 <span>Dashboard</span></a>
+            <a href="properties.html">🔍 <span>Find Properties</span></a>
+            <a href="favorites.html">❤️ <span>Favorites</span></a>
+            <a href="compare.html">⚖️ <span>Compare</span></a>
+            <a href="visits.html" class="active">📅 <span>My Visits</span></a>
+            <a href="messages.html">💬 <span>Messages</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="setting.html">⚙️ <span>Settings</span></a>
+            <button onclick="logout()" class="logout-btn" type="button">🚪 <span>Logout</span></button>
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <div class="page-header">
+
+            <div>
+                <h1>My Visits</h1>
+
+                <p>
+                    Manage your scheduled property visits.
+                </p>
+            </div>
+
+            <a href="properties.html" class="primary-btn">
+                Browse Properties
+            </a>
+
+        </div>
+
+
+        <!-- Empty State -->
+
+        <div id="emptyVisits" class="empty-state">
+
+            <div class="empty-icon">
+                📅
+            </div>
+
+            <h2>No Visits Scheduled</h2>
+
+            <p>
+                You haven't scheduled any property visits yet.
+                Browse properties and schedule a visit.
+            </p>
+
+            <a href="properties.html" class="primary-btn">
+                Find Properties
+            </a>
+
+        </div>
+
+
+        <!-- Visits List -->
+
+        <div id="visitsSection" style="display:none;">
+
+            <div class="visits-header">
+
+                <h2>Scheduled Visits</h2>
+
+                <span id="visitCount">
+                    0 visits
+                </span>
+
+            </div>
+
+
+            <div id="visitsList" class="visits-list">
+                <!-- Visits will be loaded here -->
+            </div>
+
+        </div>
+
+    </main>
+
+<script src="../auth.js"></script>
+
+</body>
+</html>

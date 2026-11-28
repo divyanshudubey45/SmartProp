@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Messages - SmartProp</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="dashboard-page messages-page">
+
+
+    <!-- BUYER LAYOUT -->
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <span>Smart</span>Prop
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">🏠 <span>Dashboard</span></a>
+                <a href="properties.html">🔍 <span>Find Properties</span></a>
+                <a href="favorites.html">❤️ <span>Favorites</span></a>
+                <a href="compare.html">⚖️ <span>Compare</span></a>
+                <a href="visits.html">📅 <span>My Visits</span></a>
+                <a href="messages.html" class="active">💬 <span>Messages</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="setting.html">⚙️ <span>Settings</span></a>
+                <button onclick="logout()" class="logout-btn" type="button">🚪 <span>Logout</span></button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Messages</h1>
+
+                    <p>
+                        Manage your property enquiries and seller conversations.
+                    </p>
+                </div>
+
+                <a href="properties.html" class="primary-btn">
+                    Browse Properties
+                </a>
+
+            </div>
+
+
+            <!-- EMPTY MESSAGE STATE -->
+
+            <div id="emptyMessages" class="empty-state">
+
+                <div class="empty-icon">
+                    💬
+                </div>
+
+                <h2>No Messages Yet</h2>
+
+                <p>
+                    Your conversations with property sellers
+                    will appear here.
+                </p>
+
+                <a href="properties.html" class="primary-btn">
+                    Find Properties
+                </a>
+
+            </div>
+
+
+            <!-- MESSAGES SECTION -->
+
+            <div id="messagesSection" style="display:none;">
+
+                <div class="messages-header">
+
+                    <h2>Your Conversations</h2>
+
+                    <span id="messageCount">
+                        0 conversations
+                    </span>
+
+                </div>
+
+
+                <div id="messagesList" class="messages-list">
+                    <!-- Messages will be loaded here -->
+                </div>
+
+            </div>
+
+        </main>
+
+    <script src="../auth.js"></script>
+
+</body>
+
+</html>

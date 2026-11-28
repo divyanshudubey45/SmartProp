@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | SmartProp</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dashboard-page">
+    <aside class="sidebar">
+        <div class="sidebar-logo"><span>Smart</span>Prop</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active"><span>My Listings</span></a>
+            <a href="../buyer/properties.html"><span>Browse Properties</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <button onclick="logout()" class="logout-btn" type="button"><span>Logout</span></button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div>
+                <h1>My Property Listings</h1>
+                <p>Manage the properties you have listed.</p>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar" id="sellerAvatar">S</div>
+                <div><strong id="sellerName">Seller</strong><small>Property Seller</small></div>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div><h2 id="sellerFormHeading">Add a Property</h2><p>Your listing will be saved to the SmartProp database.</p></div>
+            </div>
+            <form id="sellerPropertyForm" class="dashboard-search-box">
+                <input id="sellerPropertyId" type="hidden">
+                <div class="dashboard-input">
+                    <label for="sellerTitle">Property title</label>
+                    <input id="sellerTitle" type="text" maxlength="120" required>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerLocation">Location</label>
+                    <input id="sellerLocation" type="text" maxlength="160" required>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerPrice">Price (lakh)</label>
+                    <input id="sellerPrice" type="number" min="0.1" step="0.1" required>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerType">Property type</label>
+                    <select id="sellerType" required>
+                        <option value="">Select type</option>
+                        <option>Apartment</option>
+                        <option>Villa</option>
+                        <option>House</option>
+                        <option>Plot</option>
+                    </select>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerBhk">BHK / plot size</label>
+                    <input id="sellerBhk" type="text" maxlength="30" placeholder="e.g. 2 BHK" required>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerArea">Area (sq.ft)</label>
+                    <input id="sellerArea" type="number" min="1" step="1" required>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerFloor">Floor</label>
+                    <input id="sellerFloor" type="text" maxlength="40" required>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerAge">Age (years)</label>
+                    <input id="sellerAge" type="number" min="0" step="1" required>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerAvailability">Availability</label>
+                    <select id="sellerAvailability" required>
+                        <option value="">Select availability</option>
+                        <option>Ready to Move</option>
+                        <option>Under Construction</option>
+                        <option>Available Soon</option>
+                    </select>
+                </div>
+                <div class="dashboard-input">
+                    <label for="sellerImage">Property photo (PNG/JPG/WebP, max 2 MB)</label>
+                    <input id="sellerImage" type="file" accept="image/png,image/jpeg,image/webp">
+                    <small id="sellerImageHint">Optional. Images are stored with the property listing.</small>
+                </div>
+                <div class="form-actions">
+                    <button class="primary-btn" type="submit" id="sellerSubmitButton">Save Listing</button>
+                    <button class="secondary-btn" type="button" id="sellerCancelEdit" hidden>Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-heading"><div><h2>Buyer Enquiries</h2><p>Messages sent by buyers about your properties.</p></div></div>
+            <div id="sellerEnquiries" class="messages-list"><p>Loading enquiries...</p></div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div><h2>Your Listings</h2><p id="sellerPropertyCount">Loading listings...</p></div>
+            </div>
+            <div class="property-grid" id="sellerProperties"></div>
+            <div class="empty-state" id="sellerEmptyState" hidden>
+                <h3>No properties listed</h3>
+                <p>Add your first property above.</p>
+            </div>
+        </section>
+    </main>
+    <script src="../auth.js"></script>
+</body>
+</html>

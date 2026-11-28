@@ -1,0 +1,14 @@
+{
+  "name": "smartprop",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SmartProp real estate discovery and seller management application",
+  "scripts": {
+    "start": "node main.js",
+    "check": "node --check main.js && node --check backend/server.js && node --check frontend/auth.js && node --check frontend/script.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
